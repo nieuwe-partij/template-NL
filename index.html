@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nieuwe Partij campagnesite</title>
+<meta name="claude:search" content="Campagnesite voor een nieuwe Nederlandse politieke partij in oprichting, met een programmapagina, een pagina om steun te beloven per gemeente en kieskring, een stappenplan om de ondersteuningsverklaring op het gemeentehuis te tekenen, en een opvolgpagina met een kaart van de kieskringen en een checklist van de wettelijke voorwaarden uit de Kieswet. Kobaltblauwe kleurvlakken met koraalrode accenten, in de stijl van een burgerbeweging of petitiesite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0f26);--ink:light-dark(#0e1330,#eef0ff);--mute:light-dark(#4a5070,#a9afd0);
+--blue:#2338c9;--blue2:light-dark(#e8ebff,#161c46);--line:light-dark(#d9dcef,#2a3164);
+--coral:#ff5a3c;--card:light-dark(#f5f6fd,#121739);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,56px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em;max-width:66ch}a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.blue{background:var(--blue);color:var(--on)}.soft{background:var(--blue2)}
+.small{font-size:14px;color:var(--mute)}.blue .small,.kk .small{color:#d6dbff}
+button,.btn{font:600 16px Inter,sans-serif;min-height:46px;padding:11px 20px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.hot,button.hot{background:var(--coral);border-color:var(--coral);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+/* header */
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px Archivo,sans-serif;font-stretch:115%;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--blue);display:grid;place-items:center;color:#fff;font-style:normal;font-size:17px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
+nav a[aria-current]{background:var(--blue2);color:var(--blue)}
+:root[data-theme=dark] nav a[aria-current]{color:#b8c2ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav a[aria-current]{color:#b8c2ff}}
+.view{display:none}.view.on{display:block}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:18px;color:#dfe3ff}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.mapcard{background:color-mix(in srgb,var(--blue),#000 22%);border-radius:20px;padding:18px;max-width:460px;justify-self:center;width:100%}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border-radius:16px;padding:24px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--coral);color:#fff;margin-bottom:10px}
+.steps{display:grid;gap:12px;counter-reset:s}
+.steps li{list-style:none;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 18px Archivo,sans-serif}
+.steps{padding:0;margin:0}
+.ph{border:2px dashed var(--line);border-radius:16px;padding:22px}
+/* forms */
+.formgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.formgrid{grid-template-columns:minmax(0,1fr)}}
+form .f,.f{display:grid;gap:6px;margin-bottom:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:480px){.two{grid-template-columns:1fr}}
+label{font-weight:600;font-size:15px}
+input,select{font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px;width:100%}
+.chk{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-weight:400}
+.chk input{width:22px;height:22px;min-height:0;margin-top:2px;accent-color:var(--blue)}
+.kk{border-radius:16px;padding:22px;background:var(--blue);color:#fff;position:sticky;top:90px}
+.kk b.big{font:800 46px/1 Archivo,sans-serif;font-stretch:112%;display:block}
+.bar{height:12px;border-radius:99px;background:light-dark(#dfe3fa,#232a5c);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.kk .bar{background:color-mix(in srgb,var(--blue),#fff 22%)}.kk .bar i{background:var(--coral)}
+.note{border-left:4px solid var(--coral);background:var(--card);padding:14px 18px;border-radius:0 12px 12px 0;margin:18px 0}
+.ok{display:none}.ok.on{display:block}
+/* gemeentehuis */
+.flow{display:grid;gap:18px}
+.stepbox{border:1.5px solid var(--line);border-radius:16px;padding:22px;opacity:.5}
+.stepbox.act{opacity:1;border-color:var(--blue)}.stepbox.done{opacity:1}
+.stepbox h3 span{color:var(--coral)}
+.meenemen{margin:0 0 14px;padding-left:1.2em}.meenemen li{margin:4px 0}
+/* opvolging */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin-top:18px}
+.figs b{font:800 clamp(34px,4.6vw,52px)/1 Archivo,sans-serif;font-stretch:112%;display:block}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 36px}
+.cl fieldset{border:0;padding:0;margin:0}
+.cl legend{font:800 19px Archivo,sans-serif;margin-bottom:8px}
+.cl .chk{padding:9px 0;border-bottom:1px solid var(--line)}
+.cl .chk small{display:block;color:var(--mute);font-size:14px}
+.cl .chk:has(input:checked) span{text-decoration:line-through;text-decoration-color:var(--coral)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+svg.map{width:100%;height:auto;display:block}
+svg.map path{fill-rule:evenodd;stroke:var(--bg);stroke-width:1.2;cursor:pointer;vector-effect:non-scaling-stroke}
+svg.map path:hover,svg.map path.sel{stroke:var(--coral);stroke-width:3}
+svg.map text{font:600 7px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:1.6px;pointer-events:none}
+svg.map text.s{font-size:5.5px}
+.mapcard svg.map path{stroke:color-mix(in srgb,var(--blue),#000 22%)}
+.krow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 6.5em;gap:12px;align-items:center;padding:8px 6px;border-radius:8px;cursor:pointer}
+.krow:hover,.krow.sel{background:var(--blue2)}
+.krow span:first-child small{color:var(--mute);margin-left:4px}
+.krow span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.krow.na{opacity:.4}
+.krow.hit .bar i{background:var(--coral)}
+.seg{display:inline-flex;border:2px solid var(--blue);border-radius:999px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:42px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.blue .seg{border-color:#fff;margin-top:6px}.blue .seg button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+footer{background:#0e1330;color:#cfd3ee}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+footer a{color:#fff}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#programma"><i data-initiaal>N</i><span data-naam>Nieuwe Partij</span></a>
+  <nav aria-label="Hoofdmenu">
+    <a href="#programma">Programma</a>
+    <a href="#steun">Steun ons</a>
+    <a href="#gemeentehuis">Teken op het gemeentehuis</a>
+    <a href="#opvolging">Opvolging</a>
+  </nav>
+  <a class="btn hot" href="#steun">Doe mee</a>
+</div></header>
+
+<main>
+<!-- ================= PROGRAMMA ================= -->
+<section class="view" id="v-programma">
+  <div class="band blue"><div class="wrap hero">
+    <div>
+      <h1>Een nieuwe partij. Op het stembiljet in elke kieskring.</h1>
+      <p><span data-naam>Nieuwe Partij</span> is een werktitel. We bouwen een beweging van burgers die de politiek van onderuit wil herschrijven. Om mee te doen aan de verkiezingen voor de <span data-verkiezing>Provinciale Staten</span> hebben we in elke kieskring 30 kiezers nodig die op het gemeentehuis voor ons tekenen. Jij ook?</p>
+      <div class="row"><a class="btn hot" href="#steun">Steun ons</a><a class="btn" href="#opvolging">Bekijk de teller</a></div>
+      <p class="small" style="margin-top:18px">Programma en naam zijn nog voorlopige tekst. De kaart toont de stand per kieskring.</p>
+    </div>
+    <div class="mapcard"><svg class="map" id="heroMap" role="img" aria-label="Kaart van de kieskringen met de stand van de ondersteuningsverklaringen"></svg></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Waarom een nieuwe partij?</h2>
+    <div class="grid3">
+      <div class="card"><h3>Vragen krijgen een antwoord</h3><p>Voorlopige tekst. Beschrijf hier het eerste kernprobleem dat de partij wil oplossen.</p></div>
+      <div class="card"><h3>Gewone mensen op de lijst</h3><p>Voorlopige tekst. Wie staat er op de lijsten, en waarom zij en niet de klassieke beroepspolitici?</p></div>
+      <div class="card"><h3>Een bestuur dat dichtbij staat</h3><p>Voorlopige tekst. Hoe blijft de partij in contact met de mensen die haar op het stembiljet zetten?</p></div>
+    </div>
+  </div></div>
+
+  <div class="band soft"><div class="wrap">
+    <h2>De kernpunten</h2>
+    <div class="grid3">
+      <div class="card ph"><span class="tag">Kernpunt</span><h3>Inspraak</h3><p>Plaats voor het eerste programmapunt: wat willen we, hoe pakken we het aan, wat kost het?</p><a href="#programma">Meer hierover komt later</a></div>
+      <div class="card ph"><span class="tag">Kernpunt</span><h3>Gezonde overheidsfinanciën</h3><p>Plaats voor het tweede programmapunt, met een paar concrete cijfers en een bron.</p><a href="#programma">Meer hierover komt later</a></div>
+      <div class="card ph"><span class="tag">Kernpunt</span><h3>Wonen en bereikbaarheid</h3><p>Plaats voor het derde programmapunt. Hou het kort: één probleem, één voorstel.</p><a href="#programma">Meer hierover komt later</a></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Zo komen we op het stembiljet</h2>
+    <ol class="steps">
+      <li><div><h3>Jij belooft je steun</h3><p>Laat je naam en gemeente achter. Zo weten we in welke kieskring je telt, en kunnen we je op tijd waarschuwen.</p></div></li>
+      <li><div><h3>Je tekent op het gemeentehuis</h3><p>In de twee weken voor de kandidaatstelling teken je een ondersteuningsverklaring in je eigen gemeente, met je identiteitsbewijs. Online kan dat wettelijk niet.</p></div></li>
+      <li><div><h3>Wij leveren de lijsten in</h3><p>Op de dag van kandidaatstelling, met de verklaringen, de instemming van de kandidaten en de waarborgsom.</p></div></li>
+      <li><div><h3>De Kiesraad of het centraal stembureau controleert</h3><p>Is alles in orde, dan staan we op het stembiljet in elke kieskring waar 30 kiezers voor ons tekenden.</p></div></li>
+    </ol>
+  </div></div>
+
+  <div class="band blue"><div class="wrap row" style="justify-content:space-between">
+    <div><h2>Doe mee</h2><p>Eén verklaring per kiezer, per verkiezing. Die van jou kan het verschil maken in je kieskring.</p></div>
+    <div class="row"><a class="btn hot" href="#steun">Steun ons</a><a class="btn" href="#gemeentehuis">Teken op het gemeentehuis</a></div>
+  </div></div>
+</section>
+
+<!-- ================= STEUN ================= -->
+<section class="view" id="v-steun">
+  <div class="band"><div class="wrap formgrid">
+    <div>
+      <h1>Zet ons op het stembiljet</h1>
+      <p>Laat je gegevens achter. We tellen je belofte in jouw kieskring en sturen je het formulier en een herinnering zodra je op het gemeentehuis kunt tekenen. Het duurt twee minuten.</p>
+      <form id="fSteun" novalidate>
+        <div class="two">
+          <div class="f"><label for="tVoornaam">Voornaam *</label><input id="tVoornaam" name="voornaam" autocomplete="given-name" required></div>
+          <div class="f"><label for="tNaam">Achternaam *</label><input id="tNaam" name="achternaam" autocomplete="family-name" required></div>
+        </div>
+        <div class="f"><label for="tGemeente">Gemeente waar je ingeschreven staat *</label>
+          <input id="tGemeente" name="gemeente" list="gemList" autocomplete="off" placeholder="Begin te typen, bv. Zwolle" required>
+          <span class="small" id="tGemInfo">We leiden je kieskring af uit je gemeente.</span></div>
+        <div class="two">
+          <div class="f"><label for="tMail">E-mailadres *</label><input id="tMail" name="email" type="email" autocomplete="email" required></div>
+          <div class="f"><label for="tJaar">Geboortejaar *</label><input id="tJaar" name="geboortejaar" inputmode="numeric" maxlength="4" placeholder="1985" required></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="tOk" required><span>Ik steun de oprichting van <span data-naam>Nieuwe Partij</span> en ga akkoord dat mijn gegevens gebruikt worden om mijn steun te tellen en mij te helpen een ondersteuningsverklaring te tekenen, zoals in de privacyverklaring.</span></label>
+        <p class="small" id="tErr" role="alert" style="color:var(--coral);margin-top:10px"></p>
+        <button class="hot" type="submit">Ik steun jullie</button>
+      </form>
+      <div class="note"><b>Goed om te weten.</b> Deze belofte is nog geen ondersteuningsverklaring. Die teken je persoonlijk op het gemeentehuis van de gemeente waar je ingeschreven staat, met een geldig identiteitsbewijs. Wij vragen hier bewust geen BSN of kopie van je ID.</div>
+      <div class="ok card" id="tDank"><h3>Bedankt, <span id="tDankNaam"></span>.</h3><p id="tDankTxt"></p><a class="btn hot" href="#gemeentehuis">Zo teken je op het gemeentehuis</a></div>
+    </div>
+    <aside class="kk" id="tKK" aria-live="polite">
+      <span class="small">Jouw kieskring</span>
+      <h2 id="tKKnaam" style="margin:.2em 0 .4em">Kies je gemeente</h2>
+      <b class="big" id="tKKtel">0</b><span id="tKKdoel">van de nodige verklaringen</span>
+      <div class="bar" style="margin:14px 0"><i id="tKKbar" style="width:0"></i></div>
+      <p class="small" id="tKKuitleg">Per kieskring zijn 30 ondersteuningsverklaringen nodig (10 in kieskring Bonaire, enkel voor de Tweede Kamer).</p>
+    </aside>
+  </div></div>
+</section>
+
+<!-- ================= GEMEENTEHUIS ================= -->
+<section class="view" id="v-gemeentehuis">
+  <div class="band"><div class="wrap formgrid">
+    <div>
+      <h1>Teken op het gemeentehuis</h1>
+      <p>De Kieswet laat geen digitale handtekening toe: je verklaring teken je persoonlijk, in je eigen gemeente, waar een ambtenaar je identiteit controleert. In drie stappen weet je wat je moet doen.</p>
+      <div class="flow">
+        <div class="stepbox act" id="s1"><h3><span>1.</span> Waar sta je ingeschreven?</h3>
+          <div class="f"><label for="iGemeente">Gemeente</label><input id="iGemeente" list="gemList" autocomplete="off" placeholder="Begin te typen"></div>
+          <p class="small" id="iGemInfo"></p>
+          <button class="hot" id="iVerder1" type="button">Verder</button></div>
+        <div class="stepbox" id="s2"><h3><span>2.</span> Plan je bezoek</h3>
+          <p id="iTermijn">Tekenen kan vanaf 14 dagen voor de kandidaatstelling tot en met die dag.</p>
+          <ul class="meenemen">
+            <li>Een geldig identiteitsbewijs: paspoort, identiteitskaart of rijbewijs.</li>
+            <li>Het formulier met onze kandidatenlijst (model H 4), dat we je mailen zodra de lijst klaar is.</li>
+            <li>Kijk op de site van je gemeente of je een afspraak nodig hebt.</li>
+          </ul>
+          <div class="f"><label for="iDatum">Wanneer ga je?</label><input id="iDatum" type="date"></div>
+          <div class="row"><button class="hot" id="iAgenda" type="button" disabled>Zet in mijn agenda</button><a class="btn" id="iAfspraak" href="https://www.kiesraad.nl/verkiezingen/provinciale-staten/kandidaatstelling/ondersteuningsverklaringen" target="_blank" rel="noopener">Afspraak maken</a></div>
+          <p class="small" id="iAfspraakInfo" style="margin-top:8px">Zolang er geen link naar je gemeente is ingesteld, verwijst deze knop naar de uitleg van de Kiesraad.</p></div>
+        <div class="stepbox" id="s3"><h3><span>3.</span> Laat weten dat je getekend hebt</h3>
+          <p id="iS3txt">Zo houden we de teller per kieskring bij en weten we waar nog verklaringen nodig zijn.</p>
+          <button class="hot" id="iGetekend" type="button" disabled>Ik heb getekend</button>
+          <p class="small" id="iDank" style="margin-top:8px"></p></div>
+      </div>
+    </div>
+    <aside class="kk" aria-live="polite">
+      <span class="small">Jouw kieskring</span>
+      <h2 id="iKKnaam" style="margin:.2em 0 .4em">Kies je gemeente</h2>
+      <b class="big" id="iKKtel">0</b><span id="iKKdoel">van de nodige verklaringen</span>
+      <div class="bar" style="margin:14px 0"><i id="iKKbar" style="width:0"></i></div>
+      <p class="small">Je kunt maar één ondersteuningsverklaring tekenen per verkiezing, en ze niet meer intrekken. Kandidaten mogen zelf ook tekenen.</p>
+    </aside>
+  </div></div>
+</section>
+
+<!-- ================= OPVOLGING ================= -->
+<section class="view" id="v-opvolging">
+  <div class="band blue"><div class="wrap">
+    <h1 id="oTitel">Op weg naar het stembiljet</h1>
+    <p id="oSub">Getekende ondersteuningsverklaringen per kieskring, tegenover de wettelijke drempel.</p>
+    <div class="seg" role="group" aria-label="Verkiezing" id="oSeg"></div>
+    <div class="figs" id="oFigs"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Wat we nodig hebben om mee te doen</h2>
+    <p>De voorwaarden uit de Kieswet, zoals de Kiesraad ze uitlegt. Controleer bedragen en data bij de bron voor elke verkiezing. Vink af wat klaar is; je vinkjes blijven in deze browser bewaard.</p>
+    <div class="cl" id="oCheck"></div>
+  </div></div>
+
+  <div class="band soft"><div class="wrap mapgrid">
+    <div>
+      <h2>Kaart van de kieskringen</h2>
+      <svg class="map" id="oMap" role="img" aria-label="Kaart van Nederland per kieskring, gekleurd volgens het percentage van de drempel"></svg>
+      <div class="legend"><span><i style="background:#dee2fa"></i>weinig</span><span><i style="background:var(--blue)"></i>bijna</span><span><i style="background:var(--coral)"></i>drempel gehaald</span></div>
+      <p class="small" style="margin-top:8px">Kieskring 20 (Bonaire, Sint Eustatius en Saba) staat niet op de kaart, wel in de lijst.</p>
+    </div>
+    <div>
+      <h3 id="oSelNaam">Alle kieskringen</h3>
+      <p class="small" id="oSelTxt">Klik op een kieskring op de kaart of in de lijst.</p>
+      <div id="oRows"></div>
+      <p class="small" style="margin-top:14px">De aantallen zijn voorbeeldcijfers, aangevuld met wat in deze browser werd ingegeven. Koppel later een databank.</p>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><div class="logo" style="color:#fff"><i data-initiaal>N</i><span data-naam>Nieuwe Partij</span></div><p class="small" style="color:#cfd3ee;margin-top:10px">Werktitel van een Nederlandse partij in oprichting.</p></div>
+  <div><b>Meedoen</b><br><a href="#steun">Steun ons</a><br><a href="#gemeentehuis">Teken op het gemeentehuis</a><br><a href="#opvolging">Opvolging</a></div>
+  <div><b>Bronnen</b><br><a href="https://www.kiesraad.nl/verkiezingen/tweede-kamer/kandidaatstelling">Kiesraad: kandidaatstelling Tweede Kamer</a><br><a href="https://www.kiesraad.nl/verkiezingen/provinciale-staten/kandidaatstelling">Kiesraad: kandidaatstelling Provinciale Staten</a></div>
+  <div><b>Contact</b><br><span data-contact>info@voorbeeld.nl</span><br><span class="small" style="color:#cfd3ee">Privacyverklaring volgt.</span></div>
+</div></footer>
+
+<datalist id="gemList"></datalist>
+
+<script src="config.js"></script>
+<script src="data/gemeenten-kieskringen.js"></script>
+<script>
+{
+/* partij-instellingen toepassen */
+document.querySelectorAll('[data-naam]').forEach(e=>e.textContent=PARTIJ.naam);
+document.querySelectorAll('[data-initiaal]').forEach(e=>e.textContent=PARTIJ.initiaal);
+document.querySelectorAll('[data-contact]').forEach(e=>e.textContent=PARTIJ.contact);
+document.querySelectorAll('[data-verkiezing]').forEach(e=>e.textContent=VERKIEZINGEN[STANDAARD].naam);
+document.title=PARTIJ.naam+' campagnesite';
+document.documentElement.style.setProperty('--blue',PARTIJ.kleur);document.documentElement.style.setProperty('--coral',PARTIJ.accent);
+
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('nl-NL');
+const datum=iso=>new Date(iso+'T12:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+/* gemeente → kieskring; "'s-Gravenhage (Den Haag)" is ook te vinden als "Den Haag" */
+const GEM=new Map(GEMEENTEN.map(([n,k])=>[n.toLowerCase(),[n,k]]));
+$('gemList').innerHTML=GEMEENTEN.map(([n])=>`<option value="${esc(n)}">`).join('');
+const gemeenteVan=v=>{v=(v||'').trim().toLowerCase();if(GEM.has(v))return GEM.get(v);
+  for(const[n,g]of GEM){const m=n.match(/^(.*) \((.*)\)$/);if(m&&(m[1]===v||m[2]===v))return g}return null};
+const kkVan=v=>gemeenteVan(v)?.[1]??null;
+
+/* tellingen: getekende verklaringen tellen voor de drempel, beloftes niet */
+let el=STANDAARD;
+const lokaal=()=>store.get('np_steun',[]);
+const telling=k=>(VOORBEELD[k]||0)+lokaal().filter(s=>s.kk===k&&s.via==='gemeentehuis').length;
+const beloftes=k=>lokaal().filter(s=>s.kk===k&&s.via==='belofte').length;
+const doelVoor=(v,k)=>{const u=VERKIEZINGEN[v].uitzondering||{};return k in u?u[k]:VERKIEZINGEN[v].drempel};
+const doel=k=>doelVoor(el,k);
+
+/* kaart */
+const toXY=([lon,lat])=>[(lon-3.3)*Math.cos(52.2*Math.PI/180)*100,(53.6-lat)*100];
+const paths=VORMEN.map(f=>{let d='',sx=0,sy=0,c=0;
+  f.polys.forEach(p=>p.forEach(r=>{d+=r.map((pt,i)=>{const[x,y]=toXY(pt);sx+=x;sy+=y;c++;return(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}).join('')+'Z'}));
+  return{id:f.id,d,cx:sx/c,cy:sy/c}});
+const KLEIN=new Set(['K9','K12','K13']);
+const LABELPOS={K9:[10,2],K12:[-6,0],K13:[4,3],K10:[-15,-3],K14:[2,3],K15:[2,-2],K6:[-4,0],K5:[2,3],K11:[0,-6],K2:[6,2],K16:[6,0]};
+const BB=(()=>{let a=[1e9,1e9,-1e9,-1e9];VORMEN.forEach(f=>f.polys.forEach(p=>p[0].forEach(pt=>{const[x,y]=toXY(pt);a=[Math.min(a[0],x),Math.min(a[1],y),Math.max(a[2],x),Math.max(a[3],y)]})));return a})();
+const hexRgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const kleur=k=>{const g=doel(k);if(!g)return'#9aa0b8';const p=Math.min(1,telling(k)/g);if(p>=1)return PARTIJ.accent;
+  const a=[222,226,250],b=hexRgb(PARTIJ.kleur);return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*p)).join(',')})`};
+let sel=null;
+function tekenKaart(svg,labels){
+  svg.setAttribute('viewBox',`${(BB[0]-4).toFixed(1)} ${(BB[1]-4).toFixed(1)} ${(BB[2]-BB[0]+8).toFixed(1)} ${(BB[3]-BB[1]+8).toFixed(1)}`);
+  svg.innerHTML=paths.map(p=>`<path d="${p.d}" data-k="${p.id}" fill="${kleur(p.id)}" class="${sel===p.id?'sel':''}"><title>${esc(KK[p.id].n)}: ${fmt(telling(p.id))}${doel(p.id)?' van '+doel(p.id):''}</title></path>`).join('')+
+   (labels?paths.map(p=>{const o=LABELPOS[p.id]||[0,0];return`<text x="${(p.cx+o[0]).toFixed(1)}" y="${(p.cy+o[1]).toFixed(1)}" text-anchor="middle" class="${KLEIN.has(p.id)?'s':''}">${esc(KK[p.id].n.replace("'s-Hertogenbosch","Den Bosch"))}</text>`}).join(''):'');
+}
+
+/* opvolging */
+$('oSeg').innerHTML=Object.entries(VERKIEZINGEN).map(([v,x])=>`<button type="button" data-el="${v}" aria-pressed="${v===el}">${esc(x.kort)}</button>`).join('');
+const figs=()=>{const ks=Object.keys(KK).filter(k=>doel(k));const gehaald=ks.filter(k=>telling(k)>=doel(k)).length;
+  const tot=ks.reduce((s,k)=>s+telling(k),0),nodig=ks.reduce((s,k)=>s+doel(k),0),bel=ks.reduce((s,k)=>s+beloftes(k),0);
+  $('oFigs').innerHTML=[[fmt(tot),'getekende verklaringen'],[`${gehaald} / ${ks.length}`,'kieskringen boven de drempel'],[fmt(ks.reduce((s,k)=>s+Math.max(0,doel(k)-telling(k)),0)),'verklaringen te gaan'],[fmt(bel),'steunbeloftes in deze browser']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')};
+function rijen(){
+  const ks=Object.keys(KK).sort((a,b)=>(doel(b)?1:0)-(doel(a)?1:0)||telling(b)/(doel(b)||1)-telling(a)/(doel(a)||1));
+  $('oRows').innerHTML=ks.map(k=>{const g=doel(k),t=telling(k),p=g?Math.min(100,t/g*100):0;
+    return`<div class="krow ${g?'':'na'} ${g&&t>=g?'hit':''} ${sel===k?'sel':''}" data-k="${k}" role="button" tabindex="0" title="${esc(KK[k].gebied)}"><span>${esc(KK[k].n)}<small>${k.slice(1)}</small></span><div class="bar"><i style="width:${p}%"></i></div><span>${g?fmt(t)+' / '+g:'n.v.t.'}</span></div>`}).join('');
+  if(sel){const g=doel(sel),t=telling(sel);$('oSelNaam').textContent=`Kieskring ${sel.slice(1)}: ${KK[sel].n}`;
+    $('oSelTxt').textContent=`${KK[sel].gebied[0].toUpperCase()+KK[sel].gebied.slice(1)}. `+(g?(t>=g?`Drempel gehaald: ${fmt(t)} van de ${g} nodige verklaringen.`:`${fmt(t)} van de ${g} nodige verklaringen. Nog ${fmt(g-t)} te gaan.`):'Geen kieskring voor deze verkiezing.');}
+  else{$('oSelNaam').textContent='Alle kieskringen';$('oSelTxt').textContent='Klik op een kieskring op de kaart of in de lijst.'}
+}
+function opvolging(){tekenKaart($('oMap'),true);rijen();figs();const v=VERKIEZINGEN[el];
+  $('oSub').textContent=`${v.naam}${v.datum?', '+datum(v.datum):''}: getekende ondersteuningsverklaringen per kieskring, tegenover de wettelijke drempel.`+(el==='ps'?' Een provincie kan zich in meer kieskringen opdelen; controleer de indeling bij je provincie.':'')}
+const kies=k=>{sel=sel===k?null:k;opvolging()};
+$('oMap').addEventListener('click',e=>{const k=e.target.dataset?.k;if(k)kies(k)});
+$('oRows').addEventListener('click',e=>{const r=e.target.closest('.krow');if(r)kies(r.dataset.k)});
+$('oRows').addEventListener('keydown',e=>{const r=e.target.closest('.krow');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();kies(r.dataset.k)}});
+$('oSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el=b.dataset.el;$('oSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));opvolging()});
+
+/* checklist */
+const vink=store.get('np_check',{});
+$('oCheck').innerHTML=CHECK.map(g=>`<fieldset><legend>${esc(g.g)}</legend>${g.items.map(([id,t,s])=>`<label class="chk"><input type="checkbox" id="c_${id}" data-c="${id}" ${vink[id]?'checked':''}><span>${esc(t)}<small>${esc(s)}</small></span></label>`).join('')}</fieldset>`).join('');
+$('oCheck').addEventListener('change',e=>{const c=e.target.dataset.c;if(c){vink[c]=e.target.checked;store.set('np_check',vink)}});
+
+/* zijpaneel kieskring: altijd voor de standaardverkiezing */
+function paneel(pre,k){
+  if(!k){$(pre+'KKnaam').textContent='Kies je gemeente';$(pre+'KKtel').textContent='0';$(pre+'KKbar').style.width='0';return}
+  const g=doelVoor(STANDAARD,k),t=telling(k),naam=VERKIEZINGEN[STANDAARD].naam;
+  $(pre+'KKnaam').textContent=`Kieskring ${k.slice(1)}: ${KK[k].n}`;$(pre+'KKtel').textContent=fmt(t);
+  if(!g){$(pre+'KKdoel').textContent=` getekend. Geen kieskring voor ${naam}.`;$(pre+'KKbar').style.width='0';return}
+  $(pre+'KKdoel').textContent=` van de ${g} nodige verklaringen (${naam})`;$(pre+'KKbar').style.width=Math.min(100,t/g*100)+'%';
+}
+
+/* steun: formulier */
+const tGem=$('tGemeente');
+tGem.addEventListener('input',()=>{const k=kkVan(tGem.value);paneel('t',k);
+  $('tGemInfo').textContent=k?`Je telt mee in kieskring ${k.slice(1)} (${KK[k].n}).`:'We leiden je kieskring af uit je gemeente.'});
+$('fSteun').addEventListener('submit',e=>{e.preventDefault();
+  const f={v:$('tVoornaam').value.trim(),n:$('tNaam').value.trim(),g:tGem.value.trim(),m:$('tMail').value.trim(),j:+$('tJaar').value};
+  const k=kkVan(f.g),stemjaar=+(VERKIEZINGEN[STANDAARD].datum||'').slice(0,4)||new Date().getFullYear(),fout=[];
+  if(!f.v||!f.n)fout.push('Vul je voornaam en achternaam in.');
+  if(!k)fout.push('Kies je gemeente uit de lijst.');
+  if(!/^\S+@\S+\.\S+$/.test(f.m))fout.push('Controleer je e-mailadres.');
+  if(!(f.j>1900&&f.j<=new Date().getFullYear()))fout.push('Vul een geldig geboortejaar in.');else if(stemjaar-f.j<18)fout.push('Om een verklaring te tekenen moet je kiezer zijn: 18 jaar op de dag van de stemming. Je steun als sympathisant is wel welkom.');
+  if(!$('tOk').checked)fout.push('Vink de toestemming aan.');
+  $('tErr').textContent=fout.join(' ');if(fout.length)return;
+  const s=lokaal();s.push({kk:k,t:Date.now(),via:'belofte'});store.set('np_steun',s);
+  $('tDankNaam').textContent=f.v;$('tDankTxt').textContent=`Je belofte telt mee in kieskring ${k.slice(1)} (${KK[k].n}). In een echte werking krijg je nu een bevestigingsmail. Zodra onze kandidatenlijst klaar is, sturen we je het formulier en laten we weten vanaf wanneer je op het gemeentehuis kunt tekenen.`;
+  $('tDank').classList.add('on');$('fSteun').reset();paneel('t',k);$('tDank').scrollIntoView({block:'center'});
+});
+
+/* teken op het gemeentehuis */
+let iG=null;
+const stap=n=>['s1','s2','s3'].forEach((s,i)=>{$(s).classList.toggle('act',i===n-1);$(s).classList.toggle('done',i<n-1)});
+const termijn=VERKIEZINGEN[STANDAARD].termijn;
+if(termijn){$('iDatum').min=termijn[0];$('iDatum').max=termijn[1];
+  $('iTermijn').textContent=`Voor ${VERKIEZINGEN[STANDAARD].naam} teken je van ${datum(termijn[0])} tot en met ${datum(termijn[1])}, tijdens de openingsuren van je gemeente.`}
+$('iGemeente').addEventListener('input',e=>{iG=gemeenteVan(e.target.value);paneel('i',iG?.[1]);$('iGemInfo').textContent=iG?`Kieskring ${iG[1].slice(1)} (${KK[iG[1]].n}). Je tekent in ${iG[0]}.`:''});
+$('iVerder1').addEventListener('click',()=>{if(!iG){$('iGemInfo').textContent='Kies je gemeente uit de lijst.';return}
+  if(!doelVoor(STANDAARD,iG[1])){$('iGemInfo').textContent=`Voor ${VERKIEZINGEN[STANDAARD].naam} is er geen kieskring in ${iG[0]}.`;return}
+  const link=AFSPRAAK[iG[0]];if(link){$('iAfspraak').href=link;$('iAfspraakInfo').textContent=`Naar de afsprakenpagina van ${iG[0]}.`}
+  stap(2);$('iAgenda').disabled=!$('iDatum').value;$('iGetekend').disabled=false;$('iDatum').focus()});
+$('iDatum').addEventListener('input',()=>$('iAgenda').disabled=!$('iDatum').value);
+$('iAgenda').addEventListener('click',()=>{const d=$('iDatum').value.replaceAll('-','');if(!d||!iG)return;
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//partij-starterkit//NL','BEGIN:VEVENT',`UID:${Date.now()}@partij-starterkit`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,'')}`,
+    `DTSTART;VALUE=DATE:${d}`,`SUMMARY:Ondersteuningsverklaring ${PARTIJ.naam} tekenen`,`LOCATION:Gemeentehuis ${iG[0]}`,
+    'DESCRIPTION:Neem je identiteitsbewijs en het formulier (model H 4) mee.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='ondersteuningsverklaring.ics';a.click();URL.revokeObjectURL(a.href);stap(3)});
+$('iGetekend').addEventListener('click',()=>{if(!iG)return;
+  const s=lokaal();s.push({kk:iG[1],t:Date.now(),via:'gemeentehuis'});store.set('np_steun',s);paneel('i',iG[1]);stap(3);$('iGetekend').disabled=true;
+  $('iDank').textContent=`Bedankt! Je verklaring telt mee in kieskring ${iG[1].slice(1)} (${KK[iG[1]].n}). In een echte werking bevestigen we dit later met de verklaringen die we bij de kandidaatstelling inleveren.`});
+
+/* routing */
+const VIEWS=['programma','steun','gemeentehuis','opvolging'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'programma';
+  VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+  el=v==='opvolging'?$('oSeg').querySelector('[aria-pressed=true]').dataset.el:STANDAARD;
+  if(v==='programma')tekenKaart($('heroMap'),false);if(v==='opvolging')opvolging();
+  scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+
+addEventListener('claude:export',e=>e.detail.setRows('#oRows',Object.keys(KK).map(k=>({Kieskring:`${k.slice(1)} ${KK[k].n}`,Gebied:KK[k].gebied,Getekend:telling(k),...Object.fromEntries(Object.entries(VERKIEZINGEN).map(([v,x])=>['Drempel '+x.naam,doelVoor(v,k)??'n.v.t.']))}))));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
